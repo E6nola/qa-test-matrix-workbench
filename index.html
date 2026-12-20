@@ -4,195 +4,408 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Black-Box &amp; White-Box QA Test Matrix &amp; McCabe Complexity Workbench</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263A'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23FAF8F5'/%3E%3Ccircle cx='10' cy='22' r='3' fill='%232A7B6F'/%3E%3Ccircle cx='22' cy='22' r='3' fill='%2316587B'/%3E%3Cpath d='M16 11l-6 8M16 11l6 8' stroke='%23FAF8F5' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=JetBrains+Mono:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Cpath d='M16 9L9 22M16 9L23 22' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23F8D028'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%23FFFFFF'/%3E%3Ccircle cx='23' cy='22' r='3' fill='%23FFFFFF'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="topbar no-print">
-    <div class="container topbar-inner">
-      <div>
-        <span class="eyebrow">Software Quality Assurance &middot; Verification &amp; Validation</span>
-        <h1>Black-Box &amp; White-Box QA Test Matrix &amp; McCabe Complexity Workbench</h1>
-      </div>
-      <div class="topbar-actions">
-        <button id="resetDemoBtn" type="button" class="btn btn-secondary">Reset Demo</button>
-        <button id="printSignoffBtn" type="button" class="btn btn-secondary">Print QA Sign-Off</button>
-        <button id="exportCsvBtn" type="button" class="btn btn-primary">Export Test Matrix CSV</button>
+<body data-surface="light">
+  <a href="#main-content" class="skip-link">Skip to QA Workbench</a>
+
+  <header class="masthead no-print">
+    <div class="shell masthead-inner">
+      <a href="#overview" class="brand-mark" aria-label="QA Workbench">
+        <span aria-hidden="true">QA W<span class="solar-o"></span>RKBENCH</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Workbench sections">
+        <a href="#overview" class="nav-link is-active">Broadsheet</a>
+        <a href="#execution-matrix" class="nav-link">Execution Matrix</a>
+        <a href="#white-box" class="nav-link">McCabe CFG</a>
+        <a href="#black-box" class="nav-link">EP &amp; BVA Spec</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button id="printSignoffBtn" type="button" class="btn-hairline">
+          <svg class="icon-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <path d="M4 6V2h8v4M4 12H2V6h12v6h-2M4 9h8v5H4V9z"/>
+          </svg>
+          <span>Print<span class="btn-label-ext"> Sign-Off</span></span>
+        </button>
+        <button id="resetDemoBtn" type="button" class="btn-hairline">
+          <svg class="icon-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <path d="M3 8a5 5 0 1 1 1.5 3.5M3 4v4h4"/>
+          </svg>
+          <span>Reset<span class="btn-label-ext"> Demo</span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container main-stack">
-    <!-- KPI Summary -->
-    <section class="kpi-strip" aria-label="QA Coverage and Complexity Summary">
-      <div class="kpi-card">
-        <span class="kpi-label">Cyclomatic V(G)</span>
-        <strong class="kpi-value" id="kpiComplexity">0</strong>
-        <span class="kpi-sub" id="kpiComplexityTier">Simple risk tier</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">EP &amp; BVA Cases</span>
-        <strong class="kpi-value" id="kpiGeneratedCount">7</strong>
-        <span class="kpi-sub" id="kpiRuleRange">Active boundary rule</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Execution Pass Rate</span>
-        <strong class="kpi-value" id="kpiPassRate">0%</strong>
-        <span class="kpi-sub" id="kpiExecutionRatio">0 / 0 passed</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Release Gate Status</span>
-        <strong class="kpi-value" id="kpiReleaseGate">Review</strong>
-        <span class="kpi-sub" id="kpiBlockerCount">0 Failed / 0 Blocked</span>
-      </div>
-    </section>
+  <main id="main-content" class="shell phi-workspace">
+    <!-- Left 61.8% Daylight QA Specification Broadsheet -->
+    <div class="broadsheet-col">
+      <!-- Broadsheet Hero & Monumental Swiss Metrics -->
+      <section id="overview" class="hero-header" aria-label="QA Coverage and Complexity Broadsheet">
+        <h1>Black-Box &amp; White-Box QA Test Matrix</h1>
+        <p class="hero-lead">Equivalence partitioning, 7-point boundary value analysis, and McCabe cyclomatic complexity verification for formal release sign-off.</p>
 
-    <!-- Black-Box + White-Box Workbench Row -->
-    <section class="two-col">
-      <!-- Black-Box EP & BVA Generator -->
-      <article class="card" aria-label="Black-Box EP and BVA Test Case Generator">
-        <div class="card-header">
-          <div>
-            <h2>Black-Box Generator: EP &amp; Boundary Value Analysis</h2>
-            <p class="card-sub">Derive Equivalence Partitions and 7-point Boundary Value cases from domain min/max constraints.</p>
+        <div class="broadsheet-metrics" aria-label="Execution and complexity metrics">
+          <div class="metric-monolith">
+            <div class="metric-monolith-body">
+              <span class="metric-label">Execution Pass Rate</span>
+              <strong class="kpi-hero-value" id="kpiPassRate">57%</strong>
+              <span class="metric-sub" id="kpiExecutionRatio">4 / 7 passed</span>
+            </div>
+            <span class="sn-vertical-tag is-blocked" id="heroGateTag">BLOCKED</span>
           </div>
-          <span class="mono-tag">Black-Box</span>
+
+          <div class="metric-open">
+            <span class="metric-label">Cyclomatic V(G)</span>
+            <strong class="stat-value" id="kpiComplexity">4</strong>
+            <span class="metric-sub" id="kpiComplexityTier">Simple (Low Risk)</span>
+          </div>
+
+          <div class="metric-open">
+            <span class="metric-label">Open Blockers</span>
+            <strong class="stat-value" id="kpiOpenDefects">2</strong>
+            <span class="metric-sub" id="kpiBlockerCount">1 Failed / 1 Blocked</span>
+          </div>
+
+          <div class="metric-open">
+            <span class="metric-label">EP &amp; BVA Points</span>
+            <strong class="stat-value" id="kpiGeneratedCount">8</strong>
+            <span class="metric-sub" id="kpiRuleRange">Order Quantity: [1..50]</span>
+          </div>
         </div>
 
-        <form id="bvaForm" class="bva-form no-print">
-          <div class="bva-grid">
-            <label>
-              <span>Field Name</span>
-              <input id="fieldNameInput" type="text" value="Order Quantity" required>
-            </label>
-            <label>
-              <span>Min Valid</span>
-              <input id="minValInput" type="number" value="1" required>
-            </label>
-            <label>
-              <span>Max Valid</span>
-              <input id="maxValInput" type="number" value="50" required>
-            </label>
-            <label>
-              <span>Step</span>
-              <input id="stepValInput" type="number" min="1" value="1" required>
-            </label>
+        <!-- Swiss Proportional Execution Status Tape -->
+        <div class="tape-block" aria-label="Proportional execution status breakdown">
+          <div class="tape-header">
+            <span class="tape-caption">Execution Distribution Tape</span>
+            <span class="tape-caption tabular" id="tapeTotalSummary">7 Active Cases</span>
           </div>
-          <div class="bva-actions">
-            <div class="preset-links">
-              <button type="button" class="link-btn preset-rule" data-name="Order Quantity" data-min="1" data-max="50" data-step="1">Qty (1&ndash;50)</button>
-              <button type="button" class="link-btn preset-rule" data-name="Discount %" data-min="0" data-max="40" data-step="1">Discount (0&ndash;40)</button>
-              <button type="button" class="link-btn preset-rule" data-name="Eligibility Age" data-min="18" data-max="65" data-step="1">Age (18&ndash;65)</button>
+          <div class="proportional-tape" id="executionTape" role="img" aria-label="Proportional breakdown of Pass, Pending, Blocked, and Fail test cases"></div>
+          <ul class="tape-legend" id="tapeLegend"></ul>
+        </div>
+      </section>
+
+      <!-- QA Execution Matrix Ledger -->
+      <section id="execution-matrix" class="spec-section" aria-labelledby="matrixHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="matrixHeading">QA Execution Matrix &amp; Sign-Off Ledger</h2>
+            <p class="section-meta" id="matrixCountLabel">Showing 7 of 7 test cases</p>
+          </div>
+        </div>
+
+        <div class="matrix-controls no-print">
+          <div class="controls-row">
+            <div class="search-field">
+              <label for="matrixSearchInput" class="field-label">Search Matrix</label>
+              <input id="matrixSearchInput" class="underline-input" type="search" placeholder="Search by Case ID, scenario, method, or notes">
             </div>
-            <button id="appendBvaBtn" type="button" class="btn btn-primary btn-sm">Add Cases to Matrix</button>
+
+            <div class="disc-group" role="group" aria-label="Filter by testing technique">
+              <button type="button" class="disc-btn active" data-method="All" aria-pressed="true" title="All techniques">All</button>
+              <button type="button" class="disc-btn" data-method="BVA" aria-pressed="false" title="Boundary Value Analysis">BVA</button>
+              <button type="button" class="disc-btn" data-method="EP" aria-pressed="false" title="Equivalence Partitioning">EP</button>
+              <button type="button" class="disc-btn" data-method="White-Box" aria-pressed="false" title="White-Box Basis Paths">WB</button>
+            </div>
           </div>
-        </form>
+
+          <div class="status-pills" role="group" aria-label="Filter by execution status">
+            <button type="button" class="pill active" data-status="All" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-status="Pass" aria-pressed="false">Pass</button>
+            <button type="button" class="pill" data-status="Fail" aria-pressed="false">Fail</button>
+            <button type="button" class="pill" data-status="Blocked" aria-pressed="false">Blocked</button>
+            <button type="button" class="pill" data-status="Pending" aria-pressed="false">Pending</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="hairline-table">
+            <thead>
+              <tr>
+                <th scope="col">Case ID</th>
+                <th scope="col">Method</th>
+                <th scope="col">Test Scenario &amp; Input</th>
+                <th scope="col">Expected Outcome</th>
+                <th scope="col">Status</th>
+                <th scope="col">Execution Notes</th>
+                <th scope="col" class="no-print"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="signoff-footer print-only">
+          <div>QA Lead Sign-Off: ____________________________</div>
+          <div>Release Date: ____________________________</div>
+        </div>
+      </section>
+
+      <!-- White-Box McCabe Complexity & Control Flow Graph -->
+      <section id="white-box" class="spec-section" aria-labelledby="whiteBoxHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="whiteBoxHeading">White-Box: McCabe Complexity &amp; Control Flow Graph</h2>
+            <p class="section-meta">Computes cyclomatic complexity V(G) = E - N + 2P and minimum linearly independent basis paths.</p>
+          </div>
+          <div class="preset-select-wrap no-print">
+            <label for="cfgPresetSelect" class="field-label">Workflow Topology</label>
+            <select id="cfgPresetSelect" class="underline-select">
+              <option value="checkout">Checkout Stock Gate (N=7, E=9, P=1)</option>
+              <option value="loan">Credit Scoring Decision (N=9, E=13, P=1)</option>
+              <option value="custom">Custom Topology</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cfg-top-controls no-print">
+          <div class="field-group">
+            <label for="cfgNodesInput" class="field-label">Nodes (N)</label>
+            <input id="cfgNodesInput" class="underline-input" type="number" min="2" max="30" value="7">
+          </div>
+          <div class="field-group">
+            <label for="cfgEdgesInput" class="field-label">Edges (E)</label>
+            <input id="cfgEdgesInput" class="underline-input" type="number" min="1" max="60" value="9">
+          </div>
+          <div class="field-group">
+            <label for="cfgCompInput" class="field-label">Components (P)</label>
+            <input id="cfgCompInput" class="underline-input" type="number" min="1" max="5" value="1">
+          </div>
+        </div>
+
+        <div id="cfgValidationError" class="form-error no-print" role="alert" tabindex="-1" hidden></div>
+
+        <div class="formula-strip" id="formulaBanner">
+          V(G) = E - N + 2 = 9 - 7 + 2 = <strong>4</strong> independent basis paths (Simple, Low Risk)
+        </div>
+
+        <div class="cfg-stage">
+          <svg id="cfgSvg" viewBox="0 0 600 230" role="img" aria-labelledby="cfgSvgTitle cfgSvgDesc">
+            <title id="cfgSvgTitle">Control Flow Graph Diagram</title>
+            <desc id="cfgSvgDesc">Directed control flow graph showing terminal nodes, predicate branches, and sequential edges for McCabe cyclomatic complexity analysis.</desc>
+          </svg>
+          <div class="cfg-legend">
+            <div class="cfg-legend-items">
+              <span class="cfg-legend-item"><span class="cfg-node-key key-terminal" aria-hidden="true"></span>Start / Exit Node</span>
+              <span class="cfg-legend-item"><span class="cfg-node-key key-decision" aria-hidden="true"></span>Decision Predicate</span>
+              <span class="cfg-legend-item"><span class="cfg-node-key key-process" aria-hidden="true"></span>Process Node</span>
+            </div>
+            <span id="cfgEdgeLegend" class="tabular">Solid: Spine &middot; Dashed: Branch / Loop</span>
+          </div>
+        </div>
+
+        <div class="basis-panel">
+          <div class="basis-head">
+            <h3>Independent Basis Paths</h3>
+            <button id="appendBasisBtn" type="button" class="btn-hairline no-print">
+              <svg class="icon-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <path d="M8 3v10M3 8h10"/>
+              </svg>
+              <span>Add Basis Paths to Matrix</span>
+            </button>
+          </div>
+          <ol id="basisPathsList" class="basis-list"></ol>
+        </div>
+      </section>
+
+      <!-- Black-Box EP & BVA Preview Table -->
+      <section id="black-box" class="spec-section" aria-labelledby="blackBoxHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="blackBoxHeading">Black-Box Specification: EP &amp; 7-Point BVA</h2>
+            <p class="section-meta">Derived invalid partitions, valid domain span, and edge inputs synced from the active constraint rule.</p>
+          </div>
+        </div>
 
         <div class="partition-chips" id="partitionSummary"></div>
 
         <div class="table-scroll">
-          <table>
+          <table class="hairline-table is-compact">
             <thead>
               <tr>
-                <th>Technique</th>
-                <th>Partition / Boundary</th>
-                <th class="num">Test Input</th>
-                <th>Expected</th>
+                <th scope="col">Technique</th>
+                <th scope="col">Partition / Boundary</th>
+                <th scope="col" class="num">Test Input</th>
+                <th scope="col">Expected Outcome</th>
               </tr>
             </thead>
             <tbody id="bvaPreviewBody"></tbody>
           </table>
         </div>
-      </article>
+      </section>
+    </div>
 
-      <!-- White-Box McCabe Complexity & CFG -->
-      <article class="card" aria-label="White-Box McCabe Cyclomatic Complexity Calculator">
-        <div class="card-header">
-          <div>
-            <h2>White-Box: McCabe Complexity &amp; Control Flow Graph</h2>
-            <p class="card-sub">Computes <code>V(G) = E - N + 2</code> (or <code>E - N + 2P</code>) and minimum linearly independent basis paths.</p>
+    <!-- Right 38.2% Composer & Tri-Band Noir Release Gate Rail -->
+    <aside class="rail-col" aria-label="Test Case Composer and Release Gate Summary">
+      <div class="tri-band-column">
+        <!-- Band 1: Pure White Specification Composer -->
+        <section class="composer-band no-print" aria-labelledby="composerHeading">
+          <h2 id="composerHeading">Rule &amp; Case Composer</h2>
+
+          <div class="composer-tabs" role="tablist" aria-label="Composer mode">
+            <button id="tabBva" type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelBva">BVA Rule</button>
+            <button id="tabManual" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelManual">Manual Case</button>
           </div>
-          <select id="cfgPresetSelect" class="preset-select no-print" aria-label="Control Flow Graph Preset">
-            <option value="checkout">Checkout Stock Gate (N=7, E=9, P=1)</option>
-            <option value="loan">Credit Scoring Decision (N=9, E=13, P=1)</option>
-            <option value="custom">Custom Topology</option>
-          </select>
-        </div>
 
-        <div class="cfg-controls no-print">
-          <label>
-            <span>Nodes (N)</span>
-            <input id="cfgNodesInput" type="number" min="2" max="30" value="7">
-          </label>
-          <label>
-            <span>Edges (E)</span>
-            <input id="cfgEdgesInput" type="number" min="1" max="60" value="9">
-          </label>
-          <label>
-            <span>Components (P)</span>
-            <input id="cfgCompInput" type="number" min="1" max="5" value="1">
-          </label>
-        </div>
+          <!-- Panel 1: Black-Box BVA Rule Generator -->
+          <div id="panelBva" role="tabpanel" aria-labelledby="tabBva">
+            <form id="bvaForm" class="composer-panel" novalidate>
+              <div class="preset-row" role="group" aria-label="Constraint rule presets">
+                <button type="button" class="preset-rule active" data-name="Order Quantity" data-min="1" data-max="50" data-step="1">Qty (1&ndash;50)</button>
+                <button type="button" class="preset-rule" data-name="Discount %" data-min="0" data-max="40" data-step="1">Discount (0&ndash;40)</button>
+                <button type="button" class="preset-rule" data-name="Eligibility Age" data-min="18" data-max="65" data-step="1">Age (18&ndash;65)</button>
+              </div>
 
-        <div class="formula-banner" id="formulaBanner">
-          V(G) = 9 - 7 + 2 = <strong>4</strong> basis paths
-        </div>
+              <div class="field-group">
+                <label for="fieldNameInput" class="field-label">Field Name</label>
+                <input id="fieldNameInput" class="underline-input" type="text" value="Order Quantity" required>
+              </div>
 
-        <div class="svg-wrap">
-          <svg id="cfgSvg" viewBox="0 0 560 230" role="img" aria-label="Control Flow Graph diagram"></svg>
-        </div>
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="minValInput" class="field-label">Min Valid</label>
+                  <input id="minValInput" class="underline-input" type="number" value="1" required>
+                </div>
+                <div class="field-group">
+                  <label for="maxValInput" class="field-label">Max Valid</label>
+                  <input id="maxValInput" class="underline-input" type="number" value="50" required>
+                </div>
+                <div class="field-group">
+                  <label for="stepValInput" class="field-label">Step</label>
+                  <input id="stepValInput" class="underline-input" type="number" min="1" value="1" required>
+                </div>
+              </div>
 
-        <div class="basis-box">
-          <h3>Independent Basis Paths</h3>
-          <ol id="basisPathsList" class="basis-list"></ol>
-        </div>
-      </article>
-    </section>
+              <div id="bvaValidationError" class="form-error" role="alert" tabindex="-1" hidden></div>
 
-    <!-- QA Execution Matrix Table -->
-    <section class="card" aria-label="QA Test Execution Matrix">
-      <div class="matrix-toolbar">
-        <div>
-          <h2>QA Execution Matrix &amp; Sign-Off Sheet</h2>
-          <p class="card-sub" id="matrixCountLabel">Showing 0 test cases</p>
-        </div>
-        <div class="filter-controls no-print">
-          <input id="matrixSearchInput" type="search" placeholder="Search ID, title, or technique..." aria-label="Search test cases">
-          <div class="status-pills" role="group" aria-label="Filter by execution status">
-            <button type="button" class="pill active" data-status="All">All</button>
-            <button type="button" class="pill" data-status="Pass">Pass</button>
-            <button type="button" class="pill" data-status="Fail">Fail</button>
-            <button type="button" class="pill" data-status="Blocked">Blocked</button>
-            <button type="button" class="pill" data-status="Pending">Pending</button>
+              <button id="appendBvaBtn" type="button" class="btn-ink btn-block">
+                <svg class="icon-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                  <path d="M8 3v10M3 8h10"/>
+                </svg>
+                <span>Add Cases to Matrix</span>
+              </button>
+            </form>
           </div>
-        </div>
+
+          <!-- Panel 2: Manual QA Case / Defect Entry -->
+          <div id="panelManual" role="tabpanel" aria-labelledby="tabManual" hidden>
+            <form id="manualCaseForm" class="composer-panel" novalidate>
+              <div class="field-group">
+                <label for="manualScenarioInput" class="field-label">Test Scenario &amp; Input</label>
+                <input id="manualScenarioInput" class="underline-input" type="text" placeholder="e.g., Discount % = 40 (Max Valid)" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="manualMethodSelect" class="field-label">Method</label>
+                  <select id="manualMethodSelect" class="underline-select">
+                    <option value="BVA">BVA</option>
+                    <option value="EP">EP</option>
+                    <option value="White-Box">White-Box</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="manualStatusSelect" class="field-label">Execution Status</label>
+                  <select id="manualStatusSelect" class="underline-select">
+                    <option value="Pending">Pending</option>
+                    <option value="Pass">Pass</option>
+                    <option value="Fail">Fail</option>
+                    <option value="Blocked">Blocked</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="manualExpectedInput" class="field-label">Expected Outcome</label>
+                <input id="manualExpectedInput" class="underline-input" type="text" placeholder="e.g., Accept (200 OK)" required>
+              </div>
+
+              <div class="field-group">
+                <label for="manualNoteInput" class="field-label">Execution Notes</label>
+                <input id="manualNoteInput" class="underline-input" type="text" placeholder="Optional verification note or bug ref">
+              </div>
+
+              <div id="manualValidationError" class="form-error" role="alert" tabindex="-1" hidden></div>
+
+              <button id="addManualCaseBtn" type="submit" class="btn-ink btn-block">
+                <svg class="icon-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                  <path d="M8 3v10M3 8h10"/>
+                </svg>
+                <span>Record Test Case</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Band 2: Ink Black [24,24,0,0] Release Gate & Defect Severity Slab -->
+        <section class="noir-gate-slab" data-surface="noir" aria-labelledby="releaseGateHeading">
+          <svg class="noir-ring-accent" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="46" stroke="#F8B828" stroke-width="18"/>
+          </svg>
+
+          <div class="noir-gate-head">
+            <div>
+              <h2 id="releaseGateHeading" class="noir-heading">Release Gate</h2>
+              <p class="noir-verdict" id="kpiReleaseGate">Blocked (Defects)</p>
+            </div>
+            <strong class="noir-score" id="gateReadinessScore">57%</strong>
+          </div>
+
+          <ul class="noir-ledger" aria-label="Execution counts">
+            <li>
+              <span class="noir-label">Passed</span>
+              <span class="noir-val" id="railPassedCount">4</span>
+            </li>
+            <li>
+              <span class="noir-label">Failed</span>
+              <span class="noir-val is-critical" id="railFailedCount">1</span>
+            </li>
+            <li>
+              <span class="noir-label">Blocked</span>
+              <span class="noir-val is-solar" id="railBlockedCount">1</span>
+            </li>
+            <li>
+              <span class="noir-label">Pending</span>
+              <span class="noir-val" id="railPendingCount">1</span>
+            </li>
+            <li class="noir-ledger-wide">
+              <span class="noir-label">Basis Paths V(G)</span>
+              <span class="noir-val" id="railVgCount">4 paths</span>
+            </li>
+          </ul>
+
+          <div class="noir-defects">
+            <h3 class="noir-heading">Active Defect &amp; Blocker Log</h3>
+            <ul class="noir-defect-list" id="defectRailList"></ul>
+          </div>
+        </section>
+
+        <!-- Band 3: Full-Width Sunburst Yellow #F8D028 Action Slab -->
+        <button id="exportCsvBtn" type="button" class="tri-cta no-print">
+          <span>Export Test Matrix CSV</span>
+          <svg class="icon-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 12L12 4M6 4h6v6"/>
+          </svg>
+        </button>
       </div>
 
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Case ID</th>
-              <th>Method</th>
-              <th>Test Scenario &amp; Input</th>
-              <th>Expected Outcome</th>
-              <th>Status</th>
-              <th>Execution Notes</th>
-            </tr>
-          </thead>
-          <tbody id="matrixTableBody"></tbody>
-        </table>
+      <div class="rail-status-bar no-print" role="status" aria-live="polite" id="liveAnnouncer">
+        Ready: 7 cases tracked across Black-Box and White-Box suites.
       </div>
-
-      <div class="signoff-footer print-only">
-        <div>QA Lead Sign-Off: ____________________________</div>
-        <div>Release Date: ____________________________</div>
-      </div>
-    </section>
+    </aside>
   </main>
 
-  <footer class="footer container no-print">
-    <span>Black-Box &amp; White-Box QA Test Matrix &amp; McCabe Complexity Workbench &middot; Built by Muhammad Sultan Hafidz Herawan (E6nola)</span>
+  <footer class="site-footer no-print">
+    <div class="shell footer-inner">
+      <span>Black-Box &amp; White-Box QA Test Matrix &amp; McCabe Complexity Workbench</span>
+      <span class="footer-identity">Muhammad Sultan Hafidz Herawan &middot; S1 Sistem Informasi &middot; Fakultas Teknologi Cerdas (FTC) &middot; UDINUS</span>
+    </div>
   </footer>
 
   <script src="app.js"></script>
