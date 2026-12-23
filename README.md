@@ -1,5 +1,8 @@
 # Black-Box & White-Box QA Test Matrix & McCabe Complexity Workbench
 
+![qa-test-matrix-workbench preview](assets/preview.png)
+
+
 Live Demo: https://e6nola.github.io/qa-test-matrix-workbench/
 
 ## Overview
